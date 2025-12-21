@@ -1,0 +1,37 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bakalari 2.0</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body style="a:visited: black;">
+    <main>
+
+        {% include 'header.html' %}
+
+        {% include 'sidebar.html' %}
+        <div class="main">
+        {% if messages %}
+            <div class="messages" style="margin: 20px 0; padding: 10px; border-radius: 5px;">
+                {% for message in messages %}
+                    <div>
+<!--                        {% if message.tags %} class="{{ message.tags }}"{% endif %}-->
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+
+
+            {% block content %}
+            {% endblock %}
+        </div>
+
+        {% include 'footer.html' %}
+    </main>
+</body>
+</html>

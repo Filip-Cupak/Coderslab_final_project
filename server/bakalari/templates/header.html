@@ -1,0 +1,43 @@
+<header>
+  <style>
+    a {text-decoration: none; color: inherit;}
+    a:hover {text-decoration: underline;}
+  div style = "text-align: right; color=PapayaWhip; text-decoration: none;"
+  </style>
+
+<div style="text-align:right;">
+    {% if user.is_authenticated %}
+    <br>
+    {% if not user.is_staff %}
+    <a href="{% url 'my-profile' %}">
+        My profile
+    </a> |
+    {% endif %}
+    <a href="{% url 'real_logout' %}">Logout</a> |
+    <a href="{% url 'reset_password' %}">Change password</a> |
+        {% if user.is_staff %}
+    <a href="{% url 'add_user' %}">Register new user</a> |
+    {% endif %}
+
+    {% else %}
+  <br>
+    <a href="{% url 'login' %}">Login</a> |
+    {% endif %}
+    {% if user.is_staff %}
+    <a href="{% url 'user_list' %}">USER list</a> |
+    {% endif %}
+  </div>
+
+  <h1 style="min-height: 30px; text-align:center;"><a href="{% url 'homepage' %}"> Bakaláři 0.0.1 </a></h1>
+
+    <nav style="text-align: center;">
+
+        <h4>
+          <a href="{% url 'homepage' %}">Home</a>
+    <!--      <a href="{% url 'classes' %}">Classes</a>-->
+          <a href="{% url 'students-table' %}">Students</a>
+          <a href="{% url 'lectors' %}">Lectors</a>
+    <!--      <a href="{% url 'login' %}">Login</a>-->
+    </h4>
+  </nav>
+</header>

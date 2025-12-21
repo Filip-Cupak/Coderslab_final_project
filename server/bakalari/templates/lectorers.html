@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+{% if allowed %}
+<br>
+<button><a href="{% url 'add-lector1' %}" style="text-decoration: none; color:black">Add lector for 1. st.</a></button>
+<button><a href="{% url 'add-lector2' %}" style="text-decoration: none; color:black">Add lector for 2. st.</a></button>
+{% endif %}
+
+<h2>Lectors for 1. - 5. class:</h2>
+<ul>
+{% for lector in lectors1 %}
+    <li>
+  <a href="{% url 'lector_detail' lector.pk %}">
+    {{ lector.name }} – {{ lector.get_school_class_display }}
+  </a>
+</li>
+{% endfor %}
+</ul>
+<h2>Lectors for 6. - 9. class:</h2>
+<ul>
+{% for lector in lectors2 %}
+    <li>
+        <a href="{% url 'lector2_detail' lector.pk %}">
+            {{ lector.name }} –
+            {% for subject in lector.school_subjects.all %}
+                {{ subject.name }}{% if not forloop.last %}, {% endif %}
+            {% endfor %}
+        </a>
+    </li>
+{% endfor %}
+
+</ul>
+
+{% endblock %}

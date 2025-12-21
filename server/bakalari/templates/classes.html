@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Classes:</h2>
+<ul><h4>
+{% for c in SCHOOL_CLASS %}
+<li><a href='/class/{{ c.0 }}'>{{ c.1 }}<br><br></a></li>
+{% endfor %}
+</h4></ul>
+
+{% endblock %}

@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<h2>Schedule – {{ class_name }}</h2>
+
+{% if not readonly %}
+    <form method="post">
+        {% csrf_token %}
+{% endif %}
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Day / Hour</th>
+            {% for hour in hours %}
+                <th>{{ hour }}</th>
+            {% endfor %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for day, row in rows %}
+            <tr>
+                <th>{{ day }}</th>
+                {% for cell in row %}
+                    <td style="text-align:center; min-width:140px">
+                        {% if readonly %}
+                            {% if cell and cell.subject %}
+                                <strong>{{ cell.subject.name }}</strong><br>
+                                {% if cell.teacher %}
+                                    <small>{{ cell.teacher.name }}</small>
+                                {% endif %}
+                            {% else %}
+                                —
+                            {% endif %}
+
+                        {% else %}
+                            {% if cell %}
+                                <input type="hidden"
+                                       name="cell_id_{{ forloop.parentloop.counter0 }}_{{ forloop.counter0 }}"
+                                       value="{{ cell.id }}">
+                            {% endif %}
+
+                            <select name="subject_{{ forloop.parentloop.counter0 }}_{{ forloop.counter0 }}"
+                                    class="subject-select"
+                                    data-row="{{ forloop.parentloop.counter0 }}"
+                                    data-col="{{ forloop.counter0 }}">
+                                <option value="">---</option>
+                                {% for subject in subjects %}
+                                    <option value="{{ subject.id }}"
+                                        {% if cell and cell.subject and cell.subject.id == subject.id %}selected{% endif %}>
+                                        {{ subject.name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+
+                            <br>
+
+                            <select name="teacher_{{ forloop.parentloop.counter0 }}_{{ forloop.counter0 }}"
+                                    class="teacher-select"
+                                    data-row="{{ forloop.parentloop.counter0 }}"
+                                    data-col="{{ forloop.counter0 }}"
+                                    {% if cell and cell.teacher %}
+                                        data-current-teacher="{{ cell.teacher.id }}"
+                                    {% endif %}>
+                                <option value="">---</option>
+                                <!-- Možnosti se naplní přes JS -->
+                            </select>
+                        {% endif %}
+                    </td>
+                {% endfor %}
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+ {% if conflicts %}
+        <div style="color: red; margin-top: 20px;">
+            <h3>Teachers conflicts:</h3>
+            <ul>
+                {% for c in conflicts %}
+                    <li>{{ c.subject }} ({{ c.teacher }}) – {{ c.day }} {{ c.hour }}. hour</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+{% if not readonly %}
+    <button type="submit" style="margin-top: 20px; padding: 10px 20px; font-size: 16px;">
+        Save schedule
+    </button>
+    </form>
+{% endif %}
+
+
+<script>
+    const subjectTeachers = {{ subject_teachers_json|safe }} || {};
+
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.subject-select').forEach(function(subjectSelect) {
+            updateTeacherOptions(subjectSelect);
+            subjectSelect.addEventListener('change', function() {
+                updateTeacherOptions(this);
+            });
+        });
+    });
+
+    function updateTeacherOptions(subjectSelect) {
+        const row = subjectSelect.dataset.row;
+        const col = subjectSelect.dataset.col;
+        const teacherSelect = document.querySelector(
+            `.teacher-select[data-row="${row}"][data-col="${col}"]`
+        );
+
+        if (!teacherSelect) return;
+
+        const subjectId = subjectSelect.value;
+
+        teacherSelect.innerHTML = '<option value="">---</option>';
+
+        if (!subjectId) {
+            preserveCurrentTeacher(teacherSelect);
+            return;
+        }
+
+        const teachers = subjectTeachers[subjectId];
+        if (!teachers || teachers.length === 0) {
+            preserveCurrentTeacher(teacherSelect);
+            return;
+        }
+
+        teachers.forEach(function(teacher) {
+            const option = document.createElement('option');
+            option.value = teacher.id;
+            option.textContent = teacher.name;
+            teacherSelect.appendChild(option);
+        });
+
+        preserveCurrentTeacher(teacherSelect);
+    }
+
+    function preserveCurrentTeacher(teacherSelect) {
+        const savedTeacherId = teacherSelect.dataset.currentTeacher;
+        if (savedTeacherId) {
+            for (let i = 0; i < teacherSelect.options.length; i++) {
+                if (teacherSelect.options[i].value === savedTeacherId) {
+                    teacherSelect.value = savedTeacherId;
+                    break;
+                }
+            }
+        }
+    }
+</script>
+
+
+{% endblock %}

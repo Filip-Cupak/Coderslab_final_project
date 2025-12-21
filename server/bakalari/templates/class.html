@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+
+<h1>{{ class_name }}</h1>
+
+<button><a href="{% url 'schedule' class_code %}" style="text-decoration: none; color:black">schedule</a></button>
+<br>
+
+<h2>Lectors: </h2>
+{% if class_code < 10 %}
+    {% for lector in lectors %}
+        <ul>
+        <li><a href="{% url 'lector_detail' lector.pk %}">{{ lector }}</a></li>
+
+    {% endfor %}
+            </ul>
+{% elif class_code >= 10 %}
+    <ul>
+        {% for teacher in teachers %}
+            <li><a href="{% url 'lector2_detail' teacher.pk %}">{{ teacher }}</a></li>
+        {% endfor %}</ul>
+{% else %}
+    Without any lector.
+{% endif %}
+
+<br>
+
+<h2>Students: </h2>
+<ul>
+{% for student in students %}
+    <li><a href='/student/{{ student.id }}'>{{ student }}</a></li>
+    {% empty %}
+    This class is empty.
+{% endfor %}
+</ul>
+
+{% endblock %}

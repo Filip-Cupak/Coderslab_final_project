@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>{{ student }} – {{ subject.name }}</h2>
+
+<h3>Average: {{ avg_grade }}</h3>
+
+<ul>
+    {% for grade in grades %}
+        <li>{{ grade }}</li>
+    {% empty %}
+        <li>No grades</li>
+    {% endfor %}
+</ul>
+
+{% if not readonly %}
+    <hr>
+    <h3>Add grade</h3>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Add</button>
+    </form>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<form  method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <input type="submit" value="OK">
+</form>
+
+<ul>
+{% for lector in lectors2 %}
+    <li><a href='/lector2/{{ lector2.id }}'>{{ lector }}</a></li>
+{% endfor %}
+</ul>
+
+{% endblock %}

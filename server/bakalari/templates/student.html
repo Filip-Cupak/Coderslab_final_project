@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>student: {{ student }}  -  {{ class_name }}</h2>
+<h4>Year of birth:
+    {% if student.year_of_birth %}
+        {{ student.year_of_birth }}
+    {% else %}
+        not specified
+    {% endif %}
+</h4>
+<br>
+<br>
+{% if user.is_staff %}
+
+<form action="{% url 'delete-student' student.id %}" method="post" style="display:inline;">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger"
+            onclick="return confirm('Do you really want to delete this student?');">
+        Delete student
+    </button>
+</form>
+{% endif %}
+
+    <ul>
+        {% for subject in subjects %}
+            <li><a href='/grades/{{ student.id }}/{{ subject.id }}'>{{ subject.name }}</a></li>
+        {% empty %}
+        <h4>No school subject.</h4>
+        {% endfor %}
+    </ul>
+{% endblock %}

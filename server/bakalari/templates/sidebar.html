@@ -1,0 +1,8 @@
+<div class="sidenav">
+
+<ul>
+{% for c in SCHOOL_CLASS %}
+<li><a href='/class/{{ c.0 }}'>{{ c.1 }}<br></a></li>
+{% endfor %}
+</ul>
+</div>

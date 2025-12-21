@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Lector: {{ lector2.name }}</h2>
+
+<h4>
+Year of birth:
+{% if lector2.year_of_birth %}
+    {{ lector2.year_of_birth }}
+{% else %}
+    not specified
+{% endif %}
+</h4>
+
+<h3>Subjects & Classes</h3>
+
+{% if subject_classes %}
+
+
+
+    <ul>
+    {% for subject, classes in subject_classes.items %}
+        <li>
+            <strong>{{ subject.name }}</strong> –
+            {% for class_name in classes %}
+                {{ class_name }}{% if not forloop.last %}, {% endif %}
+            {% endfor %}
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No teaching assignments yet.</p>
+{% endif %}
+
+{% if not readonly %}
+<form action="{% url 'delete-lector2' lector2.id %}" method="post">
+    {% csrf_token %}
+    <button class="btn btn-danger"
+            onclick="return confirm('Do you really want to delete this lector?');">
+        Delete lector
+    </button>
+</form>
+{% endif %}
+
+{% endblock %}

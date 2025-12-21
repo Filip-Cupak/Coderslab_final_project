@@ -1,0 +1,27 @@
+<button><a href="{% url 'homepage' %}" style="text-decoration: none; color:black"> Back to homepage </a></button>
+{% if user.is_staff %}
+<button><a href="{% url 'add-student' %}" style="text-decoration: none; color:black">Add student</a></button>
+{% endif %}
+<br>
+<br>
+
+<table  border="1" style="border-collapse: collapse;">
+    <thead>
+        <tr>
+            {% for c in SCHOOL_CLASS %}
+            <th style="width:300; border-collapse: collapse; padding:10;">{{ c.1 }}</th>
+            {% endfor %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in rows %}
+            <tr>
+                {% for student in row %}
+                    <td style="text-align: center; border-collapse: collapse; padding:10;"><a href='/student/{{ student.id }}'>{{ student }}</a>
+
+
+                {% endfor %}
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>

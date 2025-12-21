@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+
+
+<h2>Lector: {{ lector1 }}</h2>
+
+<h4>Year of birth:
+    {% if lector1.year_of_birth %}
+        {{ lector1.year_of_birth }}
+    {% else %}
+        not specified
+    {% endif %}
+</h4>
+
+<h3>Class: {{ class_name }}</h3>
+<br>
+<br>
+
+{% if not readonly %}
+<form action="{% url 'delete-lector' lector1.id %}" method="post" style="display:inline;">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger"
+            onclick="return confirm('Do you really want to delete this lector?');">
+        Delete lector
+    </button>
+</form>
+{% endif %}
+
+{% endblock %}

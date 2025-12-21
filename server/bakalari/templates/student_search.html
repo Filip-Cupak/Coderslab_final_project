@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Přidat studenta</h2>
+
+<!-- ZOBRAZ CHYBY FORMULÁŘE -->
+{% if form.errors %}
+    <div style="color: red; margin-bottom: 20px;">
+        <strong>Chyby ve formuláři:</strong>
+        <ul>
+            {% for field in form %}
+                {% for error in field.errors %}
+                    <li>{{ field.label }}: {{ error }}</li>
+                {% endfor %}
+            {% endfor %}
+            {% for error in form.non_field_errors %}
+                <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}  <!-- nebo ručně pole -->
+
+    <button type="submit">Přidat studenta</button>
+</form>
+
+{% endblock %}
